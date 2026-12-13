@@ -5,6 +5,7 @@ import Pages.LoginPage;
 import Pages.ProductsPage;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -28,5 +29,11 @@ public class DifferentProduct extends BaseTest {
         loginPage.clickOnLoginButton();
         productsPage.clickOnProduct("Backpack");
         Assert.assertFalse(productsPage.nameOfProduct.getText().contains("Backpack"));
+    }
+
+    @AfterMethod
+    public void cookies(){
+        driver.manage().deleteAllCookies();
+        driver.quit();
     }
 }

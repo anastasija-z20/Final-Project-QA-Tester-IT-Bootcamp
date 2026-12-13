@@ -5,6 +5,7 @@ import Pages.LoginPage;
 import Pages.ProductsPage;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -32,5 +33,11 @@ public class RemoveFromCheckout extends BaseTest {
         productsPage.removeRedShirt.click();
         productsPage.removeBackpack.click();
         Assert.assertTrue(productsPage.cart.getText().isEmpty());
+    }
+
+    @AfterMethod
+    public void cookies(){
+        driver.manage().deleteAllCookies();
+        driver.quit();
     }
 }

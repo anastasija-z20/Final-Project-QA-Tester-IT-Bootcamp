@@ -4,6 +4,7 @@ import Base.BaseTest;
 import Pages.LoginPage;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -26,5 +27,11 @@ public class LoginWithLockedUser extends BaseTest {
         loginPage.clickOnLoginButton();
         Thread.sleep(3000);
         Assert.assertTrue(loginPage.errorMessage.isDisplayed());
+    }
+
+    @AfterMethod
+    public void cookies(){
+        driver.manage().deleteAllCookies();
+        driver.quit();
     }
 }

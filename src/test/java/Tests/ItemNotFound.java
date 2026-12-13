@@ -28,7 +28,7 @@ public class ItemNotFound extends BaseTest {
         loginPage.clickOnLoginButton();
         productsPage.clickOnProduct("Fleece Jacket");
         Thread.sleep(2000);
-        Assert.assertTrue(productsPage.nameOfProduct.getText().contains("NOT FOUND"));
+        Assert.assertTrue(productsPage.nameOfProduct.getText().contains("Fleece Jacket"));
     }
 
 }

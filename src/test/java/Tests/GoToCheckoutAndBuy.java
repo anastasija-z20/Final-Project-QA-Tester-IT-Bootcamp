@@ -8,6 +8,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -43,6 +44,12 @@ public class GoToCheckoutAndBuy extends BaseTest {
         checkoutPage.continueButton.click();
         checkoutPage.finishButton.click();
         Assert.assertEquals(checkoutPage.ThankYou.getText(), "Thank you for your order!");
+    }
+
+    @AfterMethod
+    public void cookies(){
+        driver.manage().deleteAllCookies();
+        driver.quit();
     }
 
 }

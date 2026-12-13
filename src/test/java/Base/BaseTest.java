@@ -28,7 +28,5 @@ public class BaseTest {
 
     @AfterClass
     public void quit(){
-        driver.manage().deleteAllCookies();
-        //driver.quit();
     }
 }

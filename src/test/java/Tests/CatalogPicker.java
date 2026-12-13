@@ -5,6 +5,7 @@ import Pages.LoginPage;
 import Pages.ProductsPage;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -38,5 +39,11 @@ public class CatalogPicker extends BaseTest {
         productsPage.catalogButton.click();
         productsPage.sliderCatalog.click();
         Assert.assertTrue(productsPage.catalog.getText().contains("Catalog"));
+    }
+
+    @AfterMethod
+    public void cookies(){
+        driver.manage().deleteAllCookies();
+        driver.quit();
     }
 }
